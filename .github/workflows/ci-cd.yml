@@ -21,11 +21,35 @@ jobs:
         with:
           node-version: 18
 
-      - name: Install dependencies
+      - name: Install npm dependencies
         run: npm install
 
+      # 🔧 Install Playwright system dependencies (Ubuntu 24.04 compatible)
+      - name: Install Playwright system deps
+        run: |
+          sudo apt update
+          sudo apt install -y \
+            libasound2t64 \
+            libffi8 \
+            libx264-164 \
+            libnss3 \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxrandr2 \
+            libgbm1 \
+            libgtk-3-0 \
+            libpango-1.0-0 \
+            libcairo2 \
+            libatspi2.0-0
+
+      # ✅ Install browsers ONLY
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install
 
       - name: Start backend server
         run: |
