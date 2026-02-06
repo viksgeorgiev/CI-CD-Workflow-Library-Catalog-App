@@ -1,4 +1,4 @@
-name: CI/CD – Library Catalog App
+name: CI/CD Library Catalog App
 
 on:
   push:
